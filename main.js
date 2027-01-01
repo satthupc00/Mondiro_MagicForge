@@ -1,8 +1,11 @@
-// Mondiro MagicForge - Electron main process.
+// M MagicForge - Electron main process.
 const { app, BrowserWindow, ipcMain, dialog, shell, Menu } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { initUpdater } = require('./updater');
+
+// Keep the data folder from before the rename (KEEP-OLD), so nobody loses their settings.
+app.setPath('userData', path.join(app.getPath('appData'), 'Mondiro MagicForge')); // KEEP-OLD
 
 // The node previews need WebGL2; don't let an old driver blocklist turn it off.
 app.commandLine.appendSwitch('ignore-gpu-blocklist');
@@ -16,7 +19,7 @@ function createWindow() {
     minWidth: 1200,
     minHeight: 720,
     backgroundColor: '#16171b',
-    title: 'Mondiro MagicForge',
+    title: 'M MagicForge',
     icon: path.join(__dirname, 'assets', 'icon.png'),
     autoHideMenuBar: true,
     webPreferences: {

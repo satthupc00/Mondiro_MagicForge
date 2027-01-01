@@ -1,4 +1,4 @@
-// Node library for Mondiro MagicForge.
+// Node library for M MagicForge.
 // Every node is a fragment shader with a `vec4 process(vec2 uv)` function.
 // Time is exposed as u_phase (0..1 over the whole clip). In Loop mode the
 // phase wraps, so anything driven by an *integer* number of cycles per clip

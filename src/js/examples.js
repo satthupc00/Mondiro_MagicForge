@@ -5,7 +5,7 @@ const G = (name) => structuredClone(GRADIENT_PRESETS[name]);
 
 function build(settings, nodes, links) {
   return {
-    app: 'Mondiro MagicForge', version: 1,
+    app: 'M MagicForge', version: 1,
     settings: { frames: 30, fps: 30, mode: 'loop', width: 512, height: 512, ...settings },
     nextId: nodes.length + 1,
     nodes: nodes.map(([id, type, x, y, params = {}]) => ({ id, type, x, y, params })),

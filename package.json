@@ -1,6 +1,6 @@
 {
   "name": "mondiro-magicforge",
-  "productName": "Mondiro MagicForge",
+  "productName": "M MagicForge",
   "version": "1.0.0",
   "description": "Node-based 2D VFX generator that exports loopable / one-shot PNG flipbook sequences.",
   "author": "Mondiro",
@@ -21,7 +21,7 @@
   },
   "build": {
     "appId": "com.mondiro.magicforge",
-    "productName": "Mondiro MagicForge",
+    "productName": "M MagicForge",
     "copyright": "Created by Mondiro",
     "directories": {
       "output": "dist"
@@ -51,7 +51,7 @@
       "perMachine": false,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Mondiro MagicForge",
+      "shortcutName": "M MagicForge",
       "artifactName": "MondiroMagicForge-Setup-${version}.exe",
       "installerIcon": "assets/icon.ico",
       "uninstallerIcon": "assets/icon.ico"

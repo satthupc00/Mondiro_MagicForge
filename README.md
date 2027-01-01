@@ -1,4 +1,4 @@
-# Mondiro MagicForge
+# M MagicForge
 
 Ứng dụng desktop Windows để tạo **VFX 2D bằng node** (giống Substance Designer). Kết quả xuất ra là **PNG sequence (flipbook)**, chạy được ở hai chế độ **Loop** (lặp liền mạch) và **One-shot** (chạy một lần).
 

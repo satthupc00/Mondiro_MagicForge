@@ -1,8 +1,6 @@
-// Auto-update from GitHub Releases (installed builds only).
+// Updates from GitHub Releases (installed builds only). Checks only when the user asks.
 const { app, ipcMain } = require('electron');
 const { autoUpdater } = require('electron-updater');
-
-const CHECK_EVERY_MS = 2 * 60 * 60 * 1000;
 
 function initUpdater(win) {
   const send = (status) => {
@@ -10,7 +8,7 @@ function initUpdater(win) {
   };
 
   ipcMain.handle('app-version', () => app.getVersion());
-  ipcMain.handle('update-check', () => check(true));
+  ipcMain.handle('update-check', () => check());
   ipcMain.handle('update-install', () => autoUpdater.quitAndInstall(true, true));
 
   if (!app.isPackaged) return;
@@ -26,22 +24,19 @@ function initUpdater(win) {
   autoUpdater.on('error', (err) => send({ state: 'error', message: String(err?.message || err).split('\n')[0] }));
 
   let busy = false;
-  async function check(manual) {
+  async function check() {
     if (!app.isPackaged) return { state: 'dev' };
     if (busy) return null;
     busy = true;
     try {
       await autoUpdater.checkForUpdates();
     } catch (e) {
-      if (manual) send({ state: 'error', message: String(e?.message || e).split('\n')[0] });
+      send({ state: 'error', message: String(e?.message || e).split('\n')[0] });
     } finally {
       busy = false;
     }
     return null;
   }
-
-  win.webContents.once('did-finish-load', () => setTimeout(() => check(false), 3000));
-  setInterval(() => check(false), CHECK_EVERY_MS);
 }
 
 module.exports = { initUpdater };

@@ -80,7 +80,7 @@ export class Graph {
       }
     }
     return {
-      app: 'Mondiro MagicForge',
+      app: 'M MagicForge',
       version: FILE_VERSION,
       settings,
       nextId: this.nextId,

@@ -1,4 +1,4 @@
-// Mondiro MagicForge - application wiring.
+// M MagicForge - application wiring.
 import { NODE_TYPES, CATEGORIES, CATEGORY_COLORS, defaultParams } from './nodes.js';
 import { Engine } from './engine.js';
 import { Graph, History } from './graph.js';
@@ -33,7 +33,7 @@ let engine;
 try {
   engine = new Engine($('#view-canvas'));
 } catch (e) {
-  document.body.innerHTML = `<div style="padding:40px;font-size:15px">Mondiro MagicForge needs WebGL2 (GPU) support.<br><br>${e.message}<br><br>Please update your graphics driver.</div>`;
+  document.body.innerHTML = `<div style="padding:40px;font-size:15px">M MagicForge needs WebGL2 (GPU) support.<br><br>${e.message}<br><br>Please update your graphics driver.</div>`;
   throw e;
 }
 const history = new History();
@@ -49,7 +49,7 @@ function status(msg, kind = '') {
 }
 
 function updateTitle() {
-  document.title = `Mondiro MagicForge — ${state.fileName}${state.dirty ? ' *' : ''}`;
+  document.title = `M MagicForge — ${state.fileName}${state.dirty ? ' *' : ''}`;
 }
 
 function markDirty() {
